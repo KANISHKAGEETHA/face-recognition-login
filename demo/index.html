@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FaceKey · Face Recognition Login</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><a class="brand" href="/">Face<span>Key</span></a><span class="header-note">Biometric authentication prototype</span></header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">AI-driven face recognition</p>
+    <h1>Your face.<br>Your login.</h1>
+    <p>Register a temporary face profile and test face matching entirely in your browser.</p>
+  </section>
+  <section class="workspace">
+    <div class="panel camera-panel">
+      <div class="panel-heading"><h2>Camera</h2><span class="pill" id="camera-state">Camera off</span></div>
+      <div class="viewfinder">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="placeholder" id="placeholder"><span class="camera-icon" aria-hidden="true">◎</span><p>Start your camera to begin</p></div>
+        <div class="guide" aria-hidden="true"></div>
+      </div>
+      <div class="camera-controls"><button id="camera" class="secondary">Start camera</button><span>One face · good lighting</span></div>
+    </div>
+    <div class="panel login-panel">
+      <h2>Authentication</h2>
+      <div role="group" aria-label="Recognition method" class="tabs"><span class="tab active">TensorFlow.js / face-api.js</span></div>
+      <p id="mode-description" class="description">Your camera frames and facial descriptors never leave this page. The demo keeps a temporary profile in memory.</p>
+      <label for="username">Username</label>
+      <input id="username" autocomplete="username" placeholder="e.g. kanishka" maxlength="32" pattern="[A-Za-z0-9_.-]{3,32}">
+      <label class="consent"><input type="checkbox" id="consent"><span>I consent to temporarily holding my facial encoding in this page.</span></label>
+      <div class="actions"><button id="register" class="secondary">Register face</button><button id="login" class="primary">Verify face</button></div>
+      <div id="status" role="status" aria-live="polite" class="status">Start your camera, enter a username, and register your face.</div>
+      <div id="metrics" class="metrics" hidden><div><small>Match distance</small><strong id="distance">—</strong></div><div><small>Confidence</small><strong id="confidence">—</strong></div></div>
+      <div class="account-actions"><button id="logout" class="text-button" hidden>Sign out</button><button id="delete" class="text-button danger">Delete my profile</button></div>
+    </div>
+  </section>
+  <footer><p>Research prototype only — no liveness detection; not suitable for protecting sensitive accounts.</p><p id="privacy">Nothing is uploaded or saved in browser storage. Refresh or close the page to erase all temporary profiles.</p></footer>
+</main>
+<script type="module" src="/static/demo-app.js"></script>
+</body>
+</html>
+
