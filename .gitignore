@@ -1,6 +1,15 @@
-__pycache__/
-*.py[cod]
 .venv/
 venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+instance/
+*.sqlite*
 .env
+static/vendor/
+*.zip
+.DS_Store
 data/
+private/
+*.db
+*.db-*

@@ -1,0 +1,1 @@
+{"name":"facekey-research-prototype","private":true,"type":"module","scripts":{"test":"node --test tests/browser.test.js"}}
